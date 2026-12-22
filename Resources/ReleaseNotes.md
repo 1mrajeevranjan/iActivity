@@ -1,0 +1,3 @@
+- Website installs can now download signed updates automatically in the background.
+- Updates apply with a quick relaunch when no dashboard or settings window is open.
+- See what's new at the top of the dashboard after each update.

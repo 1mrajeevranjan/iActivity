@@ -65,6 +65,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         syncMenuBarWidth()
+        AppUpdates.shared.start()
 
         // Show onboarding on first launch
         if !UserDefaults.standard.bool(forKey: "hasFinishedOnboarding") {
@@ -227,6 +228,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // its own gear, and adding one doubles it (design-system § 15). Quit gets no such
         // decoration, so it supplies its own.
         menu.addItem(iconMenuItem("Settings…", symbol: nil, action: #selector(openSettings), keyEquivalent: ","))
+        if AppUpdates.shared.isAvailable {
+            let updates = iconMenuItem("Check for Updates…", symbol: "arrow.triangle.2.circlepath", action: #selector(checkForUpdates))
+            updates.isEnabled = AppUpdates.shared.canCheckForUpdates
+            menu.addItem(updates)
+        }
 
         let moreItem = NSMenuItem(title: "More", action: nil, keyEquivalent: "")
         moreItem.attributedTitle = styledMenuTitle("More", symbol: "ellipsis.circle")
@@ -292,6 +298,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func openSettings() {
         showSettings()
+    }
+
+    @objc private func checkForUpdates() {
+        panelManager?.close()
+        AppUpdates.shared.checkForUpdates()
     }
 
     // A status item's menu never activates the app, and an inactive app's windows open behind

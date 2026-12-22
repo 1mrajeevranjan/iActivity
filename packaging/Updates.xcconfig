@@ -1,0 +1,5 @@
+// $() keeps the URL's double slash from becoming an xcconfig comment.
+UPDATE_FEED_URL = https:/$()/www.mishorastudio.com/appcast/iactivity
+UPDATE_PUBLIC_KEY = JLdwZCkEk6aEwtOY6tdQIe2Sf0qB4Ffi1LGBe1LmbW8=
+// The website uses the release version for both sparkle:version and shortVersionString.
+CURRENT_PROJECT_VERSION = $(MARKETING_VERSION)

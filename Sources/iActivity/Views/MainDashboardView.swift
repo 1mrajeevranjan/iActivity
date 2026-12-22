@@ -41,12 +41,19 @@ struct MainDashboardView: View {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.colorSchemeContrast) private var contrast
     @AppStorage("selectedCategory") private var selectedCategory: MetricCategory = .cpu
+    @AppStorage("dismissedReleaseNotesBuild") private var dismissedReleaseNotesBuild = ""
+    private let releaseNotesOverride: AppReleaseNotes?
+    private var releaseNotes: AppReleaseNotes? { releaseNotesOverride ?? AppUpdates.shared.releaseNotes }
     /// Direction of the last tab change, so content slides the way the pill travels.
     @State private var isForward = true
     @State private var cardHeight: CGFloat = 0
     @State private var chromeHeight: CGFloat = 0
 
     private let gutter: CGFloat = 12
+
+    init(releaseNotes: AppReleaseNotes? = nil) {
+        self.releaseNotesOverride = releaseNotes
+    }
 
     /// What the popover should actually be: its furniture plus whatever this tab has to show,
     /// never taller than the screen allows. The `ScrollView` inside only ever engages when the
@@ -80,6 +87,13 @@ struct MainDashboardView: View {
             VStack(spacing: 0) {
                 VStack(spacing: 0) {
                     header
+                    if let releaseNotes, dismissedReleaseNotesBuild != releaseNotes.id {
+                        ReleaseNotesBanner(notes: releaseNotes) {
+                            dismissedReleaseNotesBuild = releaseNotes.id
+                        }
+                        .padding(.horizontal, gutter)
+                        .padding(.bottom, gutter)
+                    }
                     categoryTabs
                         .padding(.horizontal, gutter)
                         .padding(.bottom, gutter)

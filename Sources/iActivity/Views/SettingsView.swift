@@ -4,6 +4,7 @@ struct SettingsView: View {
     @Environment(SystemMonitor.self) private var monitor
 
     @State private var launchAtLogin = AppSetup.shared.isLaunchAtLoginEnabled
+    @State private var updates = AppUpdates.shared
     @AppStorage("showInDock") private var showInDock: Bool = false
     @AppStorage("appearanceMode") private var appearanceMode: AppearanceMode = .auto
     @AppStorage("temperatureUnit") private var temperatureUnit: TemperatureUnit = .celsius
@@ -141,6 +142,24 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+
+            #if DIRECT_DOWNLOAD
+            Section {
+                SubtitleToggle(
+                    title: "Automatic Updates",
+                    subtitle: "Download updates in the background and relaunch when no windows are open.",
+                    isOn: Binding(get: { updates.automaticUpdatesEnabled }, set: updates.setAutomaticUpdates)
+                )
+                .disabled(!updates.isAvailable)
+                Button("Check for Updates…", action: updates.checkForUpdates)
+                    .disabled(!updates.canCheckForUpdates)
+                if let error = updates.lastError {
+                    Text(error).font(.caption).foregroundStyle(.secondary)
+                }
+            } header: {
+                Text("Updates")
+            }
+            #endif
 
             Section {
                 // Standard bordered button with a destructive role — the previous `.plain` style
