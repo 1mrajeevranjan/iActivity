@@ -9,7 +9,21 @@
 /* Begin PBXBuildFile section */
 		0F2D7F30FE0383549711AE08 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 00D692C1041537E0553BB8F9 /* AppIcon.icns */; };
 		4256AACDCC11DFAF7C54968D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2890DB58C27282520476408B /* PrivacyInfo.xcprivacy */; };
-		F2B7CF4A4CF9E4232E1129BB /* iActivityApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6377185152A110C1CD83EBF /* iActivityApp.swift */; };
+		2D430E17959AB70809C32185 /* Sparkle in Frameworks */ = {
+			isa = "PBXBuildFile";
+			productRef = "D56CD6A0A524A692656CA90D";
+		};
+		79ABFEF7D90EFC3DFEF52D60 /* Direct resource */ = {
+			isa = "PBXBuildFile";
+			fileRef = "00D692C1041537E0553BB8F9";
+		};
+		843758394A30D9F709FBB504 /* Direct resource */ = {
+			isa = "PBXBuildFile";
+			fileRef = "2890DB58C27282520476408B";
+		};
+		508A805AD0D76630DE0D1DA7 /* ReleaseNotes.md in Resources */ = {isa = PBXBuildFile; fileRef = DE55110A427962C6FFCA2AD3 /* ReleaseNotes.md */; };
+		40C598E566C951EBB28D8A52 /* ReleaseNotes.md in Resources */ = {isa = PBXBuildFile; fileRef = DE55110A427962C6FFCA2AD3 /* ReleaseNotes.md */; };
+		2852E2BB9D8D38CFD765E666 /* Sparkle-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 57BD8F382670AD8602E81EE4; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -18,28 +32,27 @@
 		68B4C8CECFBE83EB4C69CB5D /* iActivity.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iActivity.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9DD34796E87ADBCAA00A51F7 /* iActivity.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = iActivity.entitlements; sourceTree = "<group>"; };
 		B3FCBE8A2D07C3CF143F4377 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		D6377185152A110C1CD83EBF /* iActivityApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iActivityApp.swift; sourceTree = "<group>"; };
+		8E96E8B60A1280CE1E328557 /* iActivity.app */ = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.application";
+			includeInIndex = "0";
+			path = "iActivity.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		846532961F26BCAA265DF529 /* Updates.xcconfig */ = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.xcconfig";
+			path = "Updates.xcconfig";
+			sourceTree = "<group>";
+		};
+		DE55110A427962C6FFCA2AD3 /* ReleaseNotes.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = ReleaseNotes.md; sourceTree = "<group>"; };
+		57BD8F382670AD8602E81EE4 /* Sparkle-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Sparkle-LICENSE.txt; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		263B42EBA162D916287E7456 /* Utilities */ = {
+		BAED975374016AF4525A5868 /* Sources */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Utilities;
-			sourceTree = "<group>";
-		};
-		544A10EF1CE7FC6D1AFF5756 /* Views */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Views;
-			sourceTree = "<group>";
-		};
-		765E28CEF3B55C3DB6A690D4 /* Theme */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Theme;
-			sourceTree = "<group>";
-		};
-		BAED975374016AF4525A5868 /* Monitors */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Monitors;
+			path = Sources;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -48,14 +61,9 @@
 		125857EA8F333A893CFDCF10 = {
 			isa = PBXGroup;
 			children = (
-				D6377185152A110C1CD83EBF /* iActivityApp.swift */,
-				B3FCBE8A2D07C3CF143F4377 /* Info.plist */,
-				BAED975374016AF4525A5868 /* Monitors */,
+				BAED975374016AF4525A5868 /* Sources */,
 				BFA589A6B6E8F1BDD3DA5C01 /* packaging */,
 				D412E0309CF61A94BE2ABF2C /* Resources */,
-				765E28CEF3B55C3DB6A690D4 /* Theme */,
-				263B42EBA162D916287E7456 /* Utilities */,
-				544A10EF1CE7FC6D1AFF5756 /* Views */,
 				AEE1C0813874656A251CBC57 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -63,6 +71,7 @@
 		AEE1C0813874656A251CBC57 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				8E96E8B60A1280CE1E328557 /* iActivity.app (Direct) */,
 				68B4C8CECFBE83EB4C69CB5D /* iActivity.app */,
 			);
 			name = Products;
@@ -71,6 +80,8 @@
 		BFA589A6B6E8F1BDD3DA5C01 /* packaging */ = {
 			isa = PBXGroup;
 			children = (
+				846532961F26BCAA265DF529 /* Updates.xcconfig */,
+				B3FCBE8A2D07C3CF143F4377 /* Info.plist */,
 				9DD34796E87ADBCAA00A51F7 /* iActivity.entitlements */,
 				2890DB58C27282520476408B /* PrivacyInfo.xcprivacy */,
 			);
@@ -81,11 +92,43 @@
 			isa = PBXGroup;
 			children = (
 				00D692C1041537E0553BB8F9 /* AppIcon.icns */,
+				57BD8F382670AD8602E81EE4 /* Sparkle-LICENSE.txt */,
+				DE55110A427962C6FFCA2AD3 /* ReleaseNotes.md */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		03C5960A46CB1428E932B567 /* Frameworks */ = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = "2147483647";
+			files = (
+				"2D430E17959AB70809C32185",
+			);
+			runOnlyForDeploymentPostprocessing = "0";
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D96A1577F93DEB586397A316 /* Sparkle */ = {
+			isa = "XCRemoteSwiftPackageReference";
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = "exactVersion";
+				version = "2.11.0";
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D56CD6A0A524A692656CA90D /* Sparkle */ = {
+			isa = "XCSwiftPackageProductDependency";
+			package = "D96A1577F93DEB586397A316";
+			productName = "Sparkle";
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin PBXNativeTarget section */
 		796E9485CA5248BE10DC159C /* iActivity */ = {
@@ -100,10 +143,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				263B42EBA162D916287E7456 /* Utilities */,
-				544A10EF1CE7FC6D1AFF5756 /* Views */,
-				765E28CEF3B55C3DB6A690D4 /* Theme */,
-				BAED975374016AF4525A5868 /* Monitors */,
+				BAED975374016AF4525A5868 /* Sources */,
 			);
 			name = iActivity;
 			packageProductDependencies = (
@@ -111,6 +151,29 @@
 			productName = iActivity;
 			productReference = 68B4C8CECFBE83EB4C69CB5D /* iActivity.app */;
 			productType = "com.apple.product-type.application";
+		};
+		439405B631192C025A23A415 /* iActivityDirect */ = {
+			dependencies = (
+			);
+			buildConfigurationList = "4CEAD85017F988CE07F8B542";
+			productReference = "8E96E8B60A1280CE1E328557";
+			productType = "com.apple.product-type.application";
+			packageProductDependencies = (
+				"D56CD6A0A524A692656CA90D",
+			);
+			productName = "iActivity";
+			isa = "PBXNativeTarget";
+			fileSystemSynchronizedGroups = (
+				"BAED975374016AF4525A5868",
+			);
+			buildPhases = (
+				"CC7DC52B45DF2A860D7132DA",
+				"03C5960A46CB1428E932B567",
+				"9B4ACE70FF43ED11FDCD5D32",
+			);
+			name = "iActivityDirect";
+			buildRules = (
+			);
 		};
 /* End PBXNativeTarget section */
 
@@ -140,7 +203,11 @@
 			productRefGroup = AEE1C0813874656A251CBC57 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
+			packageReferences = (
+				D96A1577F93DEB586397A316 /* Sparkle */,
+			);
 			targets = (
+				439405B631192C025A23A415 /* iActivityDirect */,
 				796E9485CA5248BE10DC159C /* iActivity */,
 			);
 		};
@@ -151,10 +218,22 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				508A805AD0D76630DE0D1DA7 /* ReleaseNotes.md in Resources */,
 				0F2D7F30FE0383549711AE08 /* AppIcon.icns in Resources */,
 				4256AACDCC11DFAF7C54968D /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B4ACE70FF43ED11FDCD5D32 /* Resources */ = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = "2147483647";
+			files = (
+				2852E2BB9D8D38CFD765E666 /* Sparkle-LICENSE.txt in Resources */,
+				40C598E566C951EBB28D8A52 /* ReleaseNotes.md in Resources */,
+				"79ABFEF7D90EFC3DFEF52D60",
+				"843758394A30D9F709FBB504",
+			);
+			runOnlyForDeploymentPostprocessing = "0";
 		};
 /* End PBXResourcesBuildPhase section */
 
@@ -163,9 +242,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F2B7CF4A4CF9E4232E1129BB /* iActivityApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CC7DC52B45DF2A860D7132DA /* Sources */ = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = "2147483647";
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = "0";
 		};
 /* End PBXSourcesBuildPhase section */
 
@@ -177,17 +262,16 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = packaging/iActivity.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_FILE = packaging/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = iActivity;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.rajeev.iActivity;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rajeevranjan.iActivity;
 				PRODUCT_NAME = iActivity;
 				SDKROOT = macosx;
 			};
@@ -200,17 +284,16 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = packaging/iActivity.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_FILE = packaging/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = iActivity;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.rajeev.iActivity;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rajeevranjan.iActivity;
 				PRODUCT_NAME = iActivity;
 				SDKROOT = macosx;
 			};
@@ -219,6 +302,8 @@
 		8D4791BCA80CBD506A89FF46 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CURRENT_PROJECT_VERSION = 3;
+				MARKETING_VERSION = 1.2.1;
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -286,6 +371,8 @@
 		D3142235EF87683DCBA0FD2E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CURRENT_PROJECT_VERSION = 3;
+				MARKETING_VERSION = 1.2.1;
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -343,6 +430,54 @@
 			};
 			name = Release;
 		};
+		ACF85C5B1F24E199AB3FEA7F /* Debug */ = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.rajeevranjan.iActivity";
+				SDKROOT = "macosx";
+				INFOPLIST_FILE = "packaging/Info.plist";
+				GENERATE_INFOPLIST_FILE = "NO";
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = "YES";
+				INFOPLIST_KEY_CFBundleDisplayName = "iActivity";
+				CODE_SIGN_ENTITLEMENTS = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				PRODUCT_NAME = "iActivity";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				ENABLE_HARDENED_RUNTIME = "YES";
+				COMBINE_HIDPI_IMAGES = "YES";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DIRECT_DOWNLOAD";
+			};
+			name = "Debug";
+			baseConfigurationReference = "846532961F26BCAA265DF529";
+		};
+		D661573541A7192D51D46C37 /* Release */ = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.rajeevranjan.iActivity";
+				SDKROOT = "macosx";
+				INFOPLIST_FILE = "packaging/Info.plist";
+				GENERATE_INFOPLIST_FILE = "NO";
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = "YES";
+				INFOPLIST_KEY_CFBundleDisplayName = "iActivity";
+				CODE_SIGN_ENTITLEMENTS = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				PRODUCT_NAME = "iActivity";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				ENABLE_HARDENED_RUNTIME = "YES";
+				COMBINE_HIDPI_IMAGES = "YES";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DIRECT_DOWNLOAD";
+			};
+			name = "Release";
+			baseConfigurationReference = "846532961F26BCAA265DF529";
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -363,6 +498,15 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
+		};
+		4CEAD85017F988CE07F8B542 /* Direct configurations */ = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (
+				"ACF85C5B1F24E199AB3FEA7F",
+				"D661573541A7192D51D46C37",
+			);
+			defaultConfigurationIsVisible = "0";
+			defaultConfigurationName = "Debug";
 		};
 /* End XCConfigurationList section */
 	};

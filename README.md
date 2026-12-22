@@ -2,8 +2,6 @@
 
 A native macOS menu bar system monitor — CPU, GPU, memory, disk, battery, and network — presented in a frosted-glass popover that anchors to its own menu bar icon, in the style of Calendar and Control Center.
 
-![iActivity icon](icon.png)
-
 ## Features
 
 - **Six live categories** — CPU, GPU, Memory, Disk, Battery, Network — each with a hero gauge, detail tiles, a history chart, and a top-5 process breakdown.
@@ -27,6 +25,8 @@ A native macOS menu bar system monitor — CPU, GPU, memory, disk, battery, and 
 - **Power-aware by design** — every category the menu bar is *not* showing, plus the system-wide process scanner, is fully paused while the dashboard is closed and resumes instantly when it's opened. Idle cost scales with how many categories you pin to the menu bar: one is a fraction of a percent, five is five times that.
 - **Accessible** — VoiceOver labels throughout, Reduce Motion and Reduce Transparency respected, Full Keyboard Access, Increase Contrast–aware.
 - **Menu bar only** — no Dock icon by default (optional), launches at login on request.
+- **Background updates for website installs** — signed updates download automatically, then install with a quick relaunch when dashboard and settings are closed. Automatic updates can be disabled in Settings.
+- **Release notes** — dismissible notes at the top of the dashboard, synced from the website for the installed version and available offline.
 
 ## Usage
 
@@ -50,15 +50,15 @@ configuration, signed with your team.
 git clone https://github.com/1mrajeevranjan/iActivity.git
 cd iActivity
 
-# Build (unsandboxed, ad-hoc signed) and run ./iActivity.app
+# Build (unsandboxed, ad-hoc signed) and run ./build/iActivity.app
 ./script/build_and_run.sh
 ```
 
 ### Distributing
 
 - **Mac App Store:** in Xcode, Product ▸ Archive, then Distribute App ▸ App Store Connect.
-  Version and build number live in the target's General tab; bump the build for every upload.
-- **Direct download:** `./build_and_package.sh` builds a universal `iActivity.dmg`.
+  Version and App Store build number live in the project's Build Settings.
+- **Direct download:** `./script/build_and_package.sh` builds a signed, notarized universal DMG and its update signature in `build/updates/` using the `iActivityDirect` scheme. See [publishing updates](docs/UPDATES.md).
 
 ## Testing
 
@@ -75,19 +75,24 @@ from `iActivity.xcodeproj`.
 
 ```
 iActivity/
-├── iActivity.xcodeproj       # App target, signing, entitlements, distribution
-├── iActivityApp.swift       # App entry point, menu bar item, right-click menu, Settings window
-├── Monitors/                 # One file per data source (CPU, GPU, Memory, Disk, Battery, Network,
-│                              #   Process list) plus SystemMonitor (orchestrator) and PanelManager
-│                              #   (popover window + anchoring)
-├── Views/                    # SwiftUI dashboard: MainDashboardView, one view per category,
-│   └── Components/           #   plus shared card/chart/tile components
-├── Theme/                    # Design tokens (spacing, radius, colors, panel geometry)
-├── Utilities/                # AppSetup (launch at login, Dock visibility, first-run install)
-├── Resources/                # App icon
-├── packaging/                # Entitlements and privacy manifest used by the Xcode target
-└── Tests/iActivityTests/     # Swift Testing unit tests
+├── Package.swift             # SwiftPM test entry point
+├── iActivity.xcodeproj/      # App target, signing, distribution
+├── Sources/iActivity/
+│   ├── App/                 # Entry point, app setup, popover window and anchoring
+│   ├── Monitors/            # Hardware data sources and monitoring orchestration
+│   ├── Views/               # Dashboard, category views, settings, onboarding
+│   │   └── Components/      # Shared rows, tiles, charts and popover shape
+│   └── Theme/               # Design tokens and surface styles
+├── Resources/               # App icon
+├── packaging/               # Info.plist, entitlements and privacy manifest
+├── script/                  # Build, run and distribution scripts
+├── Tests/iActivityTests/    # Swift Testing unit tests
+├── docs/                    # Privacy policy
+└── videos/                  # Local promotional video project (not tracked)
 ```
+
+Generated build caches stay in `.build/`; app and installer outputs go in `build/`.
+Privacy policy: [docs/PRIVACY.md](docs/PRIVACY.md).
 
 ## Architecture notes
 

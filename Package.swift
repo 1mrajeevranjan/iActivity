@@ -14,10 +14,7 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "iActivity",
-            path: ".",
-            exclude: ["Tests", "docs", "videos", "script", "iActivity.app", "iActivity.xcodeproj",
-                      "iActivity.dmg", "build", "packaging", "Resources", "Info.plist", "README.md", "PRIVACY.md",
-                      "build_and_package.sh", "icon.png"]
+            path: "Sources/iActivity"
         ),
         .testTarget(
             name: "iActivityTests",
