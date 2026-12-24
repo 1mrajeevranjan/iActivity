@@ -35,11 +35,11 @@ per version and build, so a new release shows its own notes.
    separately when preparing an App Store upload.
 2. Edit `Resources/ReleaseNotes.md` with this release's changes for offline use.
 3. Run `./script/build_and_package.sh`. It requires a Developer ID Application
-   certificate and the `iActivity-notary` profile (or `NOTARY_PROFILE`). It signs
+   certificate and the `shiftos-notary` keychain profile. It signs
    the app and Sparkle helpers, notarizes and staples the DMG, then generates and
    verifies its update signature.
 4. In Mishora Studio's iActivity product admin, select both generated files from
-   `build/updates/` (`iActivity-<version>.dmg` and
+   `dist/` (`iActivity-<version>.dmg` and
    `iActivity-<version>.dmg.signature`) in the file upload picker.
 5. Add the release notes in the New version section and select **Add as update**
    for the uploaded file. Use the same notes as the bundled fallback. The

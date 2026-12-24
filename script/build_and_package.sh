@@ -5,18 +5,15 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 APP_NAME="iActivity"
-UPDATES_DIR="build/updates"
-STAGING_DIR=".build/dmg_temp"
 DERIVED=".build/xcode-dmg"
 APP="$DERIVED/Build/Products/Release/$APP_NAME.app"
 
 # Notarization needs a "Developer ID Application" certificate (Xcode ▸ Settings ▸ Accounts ▸
-# Manage Certificates ▸ +) and a stored notarytool profile, created once with:
-#   xcrun notarytool store-credentials iActivity-notary --apple-id <id> --team-id SG8NYPLMNY
+# Manage Certificates ▸ +) and the notarytool keychain profile shared by all the Mac apps.
 # Website releases require this certificate and a notarization profile.
 IDENTITY="${DEVELOPER_ID:-$(security find-identity -v -p codesigning \
     | grep -o '"Developer ID Application: [^"]*"' | head -1 | tr -d '"' || true)}"
-NOTARY_PROFILE="${NOTARY_PROFILE:-iActivity-notary}"
+NOTARY_PROFILE="shiftos-notary"
 
 if [[ -z "$IDENTITY" ]]; then
     echo "A Developer ID Application certificate is required. Use script/build_and_run.sh for local builds." >&2
@@ -54,12 +51,11 @@ if [[ "$VERSION" != "$BUILD_NUMBER" ]]; then
     echo "Website release version and build number must match. Found $VERSION ($BUILD_NUMBER)." >&2
     exit 1
 fi
-DMG_NAME="$UPDATES_DIR/iActivity-$VERSION.dmg"
+DMG_NAME="dist/iActivity-$VERSION.dmg"
 if [[ -e "$DMG_NAME" ]]; then
     echo "Release $VERSION already exists. Increment the marketing version before publishing." >&2
     exit 1
 fi
-WORK_DMG="$DERIVED/$(basename "$DMG_NAME")"
 
 # 2. Symbol tables are ~60% of the binary and nothing reads them at runtime. Stripping drops the
 #    signature, so re-sign — with the hardened runtime and a secure timestamp, both of which
@@ -77,34 +73,14 @@ codesign --force --options runtime --timestamp --sign "$IDENTITY" "$SPARKLE"
 codesign --force --options runtime --timestamp --sign "$IDENTITY" "$APP"
 codesign --verify --deep --strict --verbose=2 "$APP"
 
-# 3. Stage and create the DMG.
-echo "💾 Generating Disk Image (DMG)..."
-rm -rf "$STAGING_DIR"
-mkdir -p "$STAGING_DIR"
-mkdir -p "$(dirname "$DMG_NAME")"
-ditto "$APP" "$STAGING_DIR/$APP_NAME.app"
-ln -s /Applications "$STAGING_DIR/Applications"
-hdiutil create -volname "$APP_NAME Installer" -srcfolder "$STAGING_DIR" -ov -format UDZO "$WORK_DMG"
-rm -rf "$STAGING_DIR"
-
-# 4. Notarize and staple, so Gatekeeper accepts the DMG offline on any Mac.
-codesign --force --timestamp --sign "$IDENTITY" "$WORK_DMG"
-echo "📨 Notarizing (usually a few minutes)..."
-NOTARY_RESULT="$DERIVED/notarization.json"
-xcrun notarytool submit "$WORK_DMG" --keychain-profile "$NOTARY_PROFILE" --wait --output-format json > "$NOTARY_RESULT"
-if [[ "$(plutil -extract status raw -o - "$NOTARY_RESULT")" != Accepted ]]; then
-    echo "Notarization failed. See $NOTARY_RESULT for the submission ID." >&2
-    exit 1
-fi
-xcrun stapler staple "$WORK_DMG"
-spctl --assess --type open --context context:primary-signature --verbose "$WORK_DMG"
+# 3. Notarize the app, then build, notarize and staple the branded installer DMG.
+bash script/package_dmg.sh "$APP"
 
 # Sign after stapling: the website verifies the finished DMG against its signature.
-SIGNATURE="$("$SPARKLE_BIN/sign_update" --account iActivity "$WORK_DMG")"
+SIGNATURE="$("$SPARKLE_BIN/sign_update" --account iActivity "$DMG_NAME")"
 ED_SIGNATURE="$(printf '%s\n' "$SIGNATURE" | sed -n 's/.*edSignature="\([^"]*\)".*/\1/p')"
 [[ -n "$ED_SIGNATURE" ]]
-"$SPARKLE_BIN/sign_update" --account iActivity --verify "$WORK_DMG" "$ED_SIGNATURE"
-mv "$WORK_DMG" "$DMG_NAME"
+"$SPARKLE_BIN/sign_update" --account iActivity --verify "$DMG_NAME" "$ED_SIGNATURE"
 printf '%s\n' "$SIGNATURE" > "$DMG_NAME.signature"
 
 echo "------------------------------------------"
