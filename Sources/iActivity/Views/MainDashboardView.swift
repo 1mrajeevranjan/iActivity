@@ -142,6 +142,9 @@ struct MainDashboardView: View {
         .padding(.horizontal, AppTheme.Panel.shadowMargin)
         .padding(.bottom, AppTheme.Panel.shadowMargin)
         .padding(.top, AppTheme.Panel.topGutter)
+        // A hosting view centres content of another height: while the panel resizes, that would
+        // pull the beak away from the menu bar.
+        .frame(maxHeight: .infinity, alignment: .top)
         .onReceive(NotificationCenter.default.publisher(for: .selectMetricCategory)) { note in
             guard let raw = note.object as? String, let category = MetricCategory(rawValue: raw) else { return }
             select(category)

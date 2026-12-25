@@ -52,6 +52,12 @@ notarize() { # <zip or dmg>
 [ -n "$APP_PATH" ] || { echo "usage: $0 path/to/Exported.app" >&2; exit 1; }
 [ -d "$APP_PATH" ] || { echo "error: $APP_PATH not found" >&2; exit 1; }
 codesign --verify --deep --strict "$APP_PATH"
+# The App Store build has no updater: shipped as a download, it would never update again (1.2.2 did).
+if [ ! -d "$APP_PATH/Contents/Frameworks/Sparkle.framework" ] ||
+    [ -z "$(/usr/libexec/PlistBuddy -c "Print SUFeedURL" "$APP_PATH/Contents/Info.plist" 2>/dev/null)" ]; then
+    echo "error: $APP_PATH cannot update itself. Run script/build_and_package.sh, which builds iActivityDirect." >&2
+    exit 1
+fi
 
 NAME="$(basename "$APP_PATH" .app)"
 VERSION="$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP_PATH/Contents/Info.plist")"
@@ -101,6 +107,11 @@ tell application "Finder"
     close w
     -- View options set on the folder's first window are never saved.
     set w to make new Finder window to theDisk
+    -- Size and bars are saved from this window: unset, Finder keeps its default width.
+    set toolbar visible of w to false
+    set pathbar visible of w to false
+    set statusbar visible of w to false
+    set bounds of w to {200, 120, 840, 552}
     set vo to icon view options of w
     set arrangement of vo to not arranged
     set icon size of vo to 128

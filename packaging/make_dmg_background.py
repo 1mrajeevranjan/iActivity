@@ -61,7 +61,7 @@ def background(mark: Image.Image, app_name: str) -> Image.Image:
     canvas.alpha_composite(logo, (text_x - 9 * S - logo.width, 22 * S))
     draw.text((text_x, 22 * S + 13 * S), brand, font=brand_font, fill=(60, 60, 67, 255), anchor="lm")
 
-    draw.text((W * S // 2, 352 * S), f"Drag {app_name} to Applications to install",
+    draw.text((W * S // 2, 320 * S), f"Drag {app_name} to Applications to install",
               font=font(13 * S, "Regular"), fill=(110, 110, 115, 255), anchor="mm")
     return canvas.convert("RGB")
 

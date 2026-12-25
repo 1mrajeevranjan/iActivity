@@ -1,3 +1,4 @@
-- Website installs can now download signed updates automatically in the background.
-- Updates apply with a quick relaunch when no dashboard or settings window is open.
-- See what's new at the top of the dashboard after each update.
+- Automatic updates: new versions download in the background and install with a quick relaunch once the dashboard and settings are closed.
+- What's new: the top of the dashboard shows what changed after each update.
+- Process lists are back: each tab shows the five processes using the most right now.
+- Smoother dashboard: it now fades in and out cleanly when you open and close it from the menu bar.
