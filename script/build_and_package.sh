@@ -1,6 +1,5 @@
 #!/bin/bash
-# Builds the direct-download iActivity.dmg (outside the Mac App Store).
-# The Mac App Store build is archived and uploaded from Xcode: Product ▸ Archive ▸ Distribute App.
+# Builds the website release: a signed, notarized iActivity DMG and its update signature.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -28,11 +27,11 @@ echo "------------------------------------------"
 echo "  iActivity Build & Packaging Utility     "
 echo "------------------------------------------"
 
-# 1. Universal Release build from the Xcode project. Not sandboxed: the direct-download build
-#    keeps the process lists and Move-to-Applications that the sandbox rules out.
+# 1. Universal Release build from the Xcode project. Not sandboxed: the app needs
+#    the process lists and Move-to-Applications that the sandbox rules out.
 #    CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO keeps out get-task-allow, which notarization rejects.
 echo "🏗️  Building $APP_NAME (Release, universal)..."
-xcodebuild -project iActivity.xcodeproj -scheme iActivityDirect -configuration Release \
+xcodebuild -project iActivity.xcodeproj -scheme iActivity -configuration Release \
     -derivedDataPath "$DERIVED" -destination "generic/platform=macOS" -quiet \
     CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= CODE_SIGN_ENTITLEMENTS= \
     CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \

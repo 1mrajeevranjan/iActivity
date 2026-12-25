@@ -52,10 +52,10 @@ notarize() { # <zip or dmg>
 [ -n "$APP_PATH" ] || { echo "usage: $0 path/to/Exported.app" >&2; exit 1; }
 [ -d "$APP_PATH" ] || { echo "error: $APP_PATH not found" >&2; exit 1; }
 codesign --verify --deep --strict "$APP_PATH"
-# The App Store build has no updater: shipped as a download, it would never update again (1.2.2 did).
+# An app without the updater would never update again once downloaded (1.2.2 shipped that way).
 if [ ! -d "$APP_PATH/Contents/Frameworks/Sparkle.framework" ] ||
     [ -z "$(/usr/libexec/PlistBuddy -c "Print SUFeedURL" "$APP_PATH/Contents/Info.plist" 2>/dev/null)" ]; then
-    echo "error: $APP_PATH cannot update itself. Run script/build_and_package.sh, which builds iActivityDirect." >&2
+    echo "error: $APP_PATH cannot update itself. Run script/build_and_package.sh." >&2
     exit 1
 fi
 

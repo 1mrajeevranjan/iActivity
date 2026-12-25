@@ -7,12 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0F2D7F30FE0383549711AE08 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 00D692C1041537E0553BB8F9 /* AppIcon.icns */; };
 		2852E2BB9D8D38CFD765E666 /* Sparkle-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 57BD8F382670AD8602E81EE4 /* Sparkle-LICENSE.txt */; };
 		2D430E17959AB70809C32185 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = D56CD6A0A524A692656CA90D /* Sparkle */; };
 		40C598E566C951EBB28D8A52 /* ReleaseNotes.md in Resources */ = {isa = PBXBuildFile; fileRef = DE55110A427962C6FFCA2AD3 /* ReleaseNotes.md */; };
-		4256AACDCC11DFAF7C54968D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2890DB58C27282520476408B /* PrivacyInfo.xcprivacy */; };
-		508A805AD0D76630DE0D1DA7 /* ReleaseNotes.md in Resources */ = {isa = PBXBuildFile; fileRef = DE55110A427962C6FFCA2AD3 /* ReleaseNotes.md */; };
 		79ABFEF7D90EFC3DFEF52D60 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 00D692C1041537E0553BB8F9 /* AppIcon.icns */; };
 		843758394A30D9F709FBB504 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2890DB58C27282520476408B /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
@@ -21,10 +18,8 @@
 		00D692C1041537E0553BB8F9 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
 		2890DB58C27282520476408B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		57BD8F382670AD8602E81EE4 /* Sparkle-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Sparkle-LICENSE.txt"; sourceTree = "<group>"; };
-		68B4C8CECFBE83EB4C69CB5D /* iActivity.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iActivity.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		846532961F26BCAA265DF529 /* Updates.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Updates.xcconfig; sourceTree = "<group>"; };
 		8E96E8B60A1280CE1E328557 /* iActivity.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iActivity.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		9DD34796E87ADBCAA00A51F7 /* iActivity.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = iActivity.entitlements; sourceTree = "<group>"; };
 		B3FCBE8A2D07C3CF143F4377 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		DE55110A427962C6FFCA2AD3 /* ReleaseNotes.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = ReleaseNotes.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -63,7 +58,6 @@
 			isa = PBXGroup;
 			children = (
 				8E96E8B60A1280CE1E328557 /* iActivity.app */,
-				68B4C8CECFBE83EB4C69CB5D /* iActivity.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -73,7 +67,6 @@
 			children = (
 				846532961F26BCAA265DF529 /* Updates.xcconfig */,
 				B3FCBE8A2D07C3CF143F4377 /* Info.plist */,
-				9DD34796E87ADBCAA00A51F7 /* iActivity.entitlements */,
 				2890DB58C27282520476408B /* PrivacyInfo.xcprivacy */,
 			);
 			path = packaging;
@@ -92,9 +85,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		439405B631192C025A23A415 /* iActivityDirect */ = {
+		439405B631192C025A23A415 /* iActivity */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 4CEAD85017F988CE07F8B542 /* Build configuration list for PBXNativeTarget "iActivityDirect" */;
+			buildConfigurationList = 4CEAD85017F988CE07F8B542 /* Build configuration list for PBXNativeTarget "iActivity" */;
 			buildPhases = (
 				CC7DC52B45DF2A860D7132DA /* Sources */,
 				03C5960A46CB1428E932B567 /* Frameworks */,
@@ -107,33 +100,12 @@
 			fileSystemSynchronizedGroups = (
 				BAED975374016AF4525A5868 /* Sources */,
 			);
-			name = iActivityDirect;
+			name = iActivity;
 			packageProductDependencies = (
 				D56CD6A0A524A692656CA90D /* Sparkle */,
 			);
 			productName = iActivity;
 			productReference = 8E96E8B60A1280CE1E328557 /* iActivity.app */;
-			productType = "com.apple.product-type.application";
-		};
-		796E9485CA5248BE10DC159C /* iActivity */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 7EB072840160D8027FFBB32D /* Build configuration list for PBXNativeTarget "iActivity" */;
-			buildPhases = (
-				E4A8A494B6A455930BD377C4 /* Sources */,
-				6CF5C143CAB6D0E565DBC937 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				BAED975374016AF4525A5868 /* Sources */,
-			);
-			name = iActivity;
-			packageProductDependencies = (
-			);
-			productName = iActivity;
-			productReference = 68B4C8CECFBE83EB4C69CB5D /* iActivity.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -145,7 +117,7 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2720;
 				TargetAttributes = {
-					796E9485CA5248BE10DC159C = {
+					439405B631192C025A23A415 = {
 						DevelopmentTeam = SG8NYPLMNY;
 						ProvisioningStyle = Automatic;
 					};
@@ -168,23 +140,12 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				439405B631192C025A23A415 /* iActivityDirect */,
-				796E9485CA5248BE10DC159C /* iActivity */,
+				439405B631192C025A23A415 /* iActivity */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		6CF5C143CAB6D0E565DBC937 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				508A805AD0D76630DE0D1DA7 /* ReleaseNotes.md in Resources */,
-				0F2D7F30FE0383549711AE08 /* AppIcon.icns in Resources */,
-				4256AACDCC11DFAF7C54968D /* PrivacyInfo.xcprivacy in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		9B4ACE70FF43ED11FDCD5D32 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -206,64 +167,9 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E4A8A494B6A455930BD377C4 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		7FDF9ABD311E08EBE497E1AE /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "";
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
-				CODE_SIGN_ENTITLEMENTS = packaging/iActivity.entitlements;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 5;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = packaging/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = iActivity;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MARKETING_VERSION = 1.2.3;
-				PRODUCT_BUNDLE_IDENTIFIER = com.rajeevranjan.iActivity;
-				PRODUCT_NAME = iActivity;
-				SDKROOT = macosx;
-			};
-			name = Release;
-		};
-		86BBCB8718A3B0E023FCC43D /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "";
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
-				CODE_SIGN_ENTITLEMENTS = packaging/iActivity.entitlements;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 5;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = packaging/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = iActivity;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MARKETING_VERSION = 1.2.3;
-				PRODUCT_BUNDLE_IDENTIFIER = com.rajeevranjan.iActivity;
-				PRODUCT_NAME = iActivity;
-				SDKROOT = macosx;
-			};
-			name = Debug;
-		};
 		8D4791BCA80CBD506A89FF46 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -342,7 +248,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = "";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1.2.3;
+				CURRENT_PROJECT_VERSION = 1.2.4;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = packaging/Info.plist;
@@ -353,7 +259,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 1.2.3;
+				MARKETING_VERSION = 1.2.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.rajeevranjan.iActivity;
 				PRODUCT_NAME = iActivity;
 				SDKROOT = macosx;
@@ -432,7 +338,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = "";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1.2.3;
+				CURRENT_PROJECT_VERSION = 1.2.4;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = packaging/Info.plist;
@@ -443,7 +349,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 1.2.3;
+				MARKETING_VERSION = 1.2.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.rajeevranjan.iActivity;
 				PRODUCT_NAME = iActivity;
 				SDKROOT = macosx;
@@ -463,20 +369,11 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		4CEAD85017F988CE07F8B542 /* Build configuration list for PBXNativeTarget "iActivityDirect" */ = {
+		4CEAD85017F988CE07F8B542 /* Build configuration list for PBXNativeTarget "iActivity" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				ACF85C5B1F24E199AB3FEA7F /* Debug */,
 				D661573541A7192D51D46C37 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		7EB072840160D8027FFBB32D /* Build configuration list for PBXNativeTarget "iActivity" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				86BBCB8718A3B0E023FCC43D /* Debug */,
-				7FDF9ABD311E08EBE497E1AE /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

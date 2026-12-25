@@ -1,7 +1,7 @@
 # Website updates
 
-Website builds use Sparkle 2.11.0 through the `iActivityDirect` target. The
-`iActivity` target receives updates through the Mac App Store.
+iActivity ships from the website and updates itself with Sparkle 2.11.0. The
+project has one target and one scheme, both named `iActivity`.
 
 The app checks on launch and hourly while automatic updates are enabled.
 Signed updates download in the background. Once ready, the app waits until
@@ -29,10 +29,8 @@ per version and build, so a new release shows its own notes.
 
 ## Publish a release
 
-1. Increase **Marketing Version** in the Xcode project's Build Settings for
-   Debug and Release. Website builds inherit this number as `CFBundleVersion`,
-   matching the website's release version. Increment the App Store build number
-   separately when preparing an App Store upload.
+1. Set **Version** and **Build** to the same new number in the target's
+   General tab. The website uses that number as the release version.
 2. Edit `Resources/ReleaseNotes.md` with this release's changes for offline use.
 3. Run `./script/build_and_package.sh`. It requires a Developer ID Application
    certificate and the `shiftos-notary` keychain profile. It signs

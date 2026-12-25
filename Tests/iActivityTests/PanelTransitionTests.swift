@@ -66,4 +66,38 @@ struct PanelTransitionTests {
         manager.close()
         #expect(try await wait { !panel.isVisible })
     }
+
+    @Test("Switching tabs never resizes or moves the dashboard, even with the core list open")
+    func tabSwitchKeepsSize() async throws {
+        _ = NSApplication.shared
+        let defaults = UserDefaults.standard
+        let keys = ["selectedCategory", "showCPUCoreDetails"]
+        let saved = keys.map { defaults.object(forKey: $0) }
+        defer { for (key, value) in zip(keys, saved) { defaults.set(value, forKey: key) } }
+        defaults.set(MetricCategory.cpu.rawValue, forKey: "selectedCategory")
+        defaults.set(true, forKey: "showCPUCoreDetails")
+
+        let existing = NSApp.windows
+        let manager = PanelManager(monitor: SystemMonitor(), statusItem: nil)
+        manager.show()
+        let panel = try #require(panel(notIn: existing))
+        #expect(try await wait { opacity(panel) == 1 })
+
+        let frame = panel.frame
+        for category in MetricCategory.allCases + MetricCategory.allCases.reversed() {
+            NotificationCenter.default.post(name: .selectMetricCategory, object: category.rawValue)
+            for _ in 0..<50 {
+                try await Task.sleep(for: .milliseconds(8))
+                #expect(panel.frame == frame)
+            }
+        }
+        manager.close()
+        #expect(try await wait { !panel.isVisible })
+
+        manager.show()
+        #expect(try await wait { opacity(panel) == 1 })
+        #expect(panel.frame.height == frame.height)
+        manager.close()
+        #expect(try await wait { !panel.isVisible })
+    }
 }

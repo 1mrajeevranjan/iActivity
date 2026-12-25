@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "796E9485CA5248BE10DC159C"
+               BlueprintIdentifier = "439405B631192C025A23A415"
                BuildableName = "iActivity.app"
                BlueprintName = "iActivity"
                ReferencedContainer = "container:iActivity.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "796E9485CA5248BE10DC159C"
+            BlueprintIdentifier = "439405B631192C025A23A415"
             BuildableName = "iActivity.app"
             BlueprintName = "iActivity"
             ReferencedContainer = "container:iActivity.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "796E9485CA5248BE10DC159C"
+            BlueprintIdentifier = "439405B631192C025A23A415"
             BuildableName = "iActivity.app"
             BlueprintName = "iActivity"
             ReferencedContainer = "container:iActivity.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "796E9485CA5248BE10DC159C"
+            BlueprintIdentifier = "439405B631192C025A23A415"
             BuildableName = "iActivity.app"
             BlueprintName = "iActivity"
             ReferencedContainer = "container:iActivity.xcodeproj">
