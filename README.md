@@ -43,22 +43,19 @@ On first launch, a welcome screen offers to enable Launch at Login and, if the a
 
 ## Building from source
 
-Open `iActivity.xcodeproj` in Xcode and press ⌘R. Xcode's Run builds the sandboxed App Store
-configuration, signed with your team.
+Open `iActivity.xcodeproj` in Xcode and press ⌘R. Xcode signs the app with your team.
 
 ```bash
 git clone https://github.com/1mrajeevranjan/iActivity.git
 cd iActivity
 
-# Build (unsandboxed, ad-hoc signed) and run ./build/iActivity.app
+# Build (ad-hoc signed) and run ./build/iActivity.app
 ./script/build_and_run.sh
 ```
 
 ### Distributing
 
-- **Mac App Store:** in Xcode, Product ▸ Archive, then Distribute App ▸ App Store Connect.
-  Version and App Store build number live in the project's Build Settings.
-- **Direct download:** `./script/build_and_package.sh` builds a signed, notarized universal DMG and its update signature in `build/updates/` using the `iActivityDirect` scheme. See [publishing updates](docs/UPDATES.md).
+`./script/build_and_package.sh` builds a signed, notarized universal DMG and its update signature in `dist/`. See [publishing updates](docs/UPDATES.md).
 
 ## Testing
 
@@ -84,7 +81,7 @@ iActivity/
 │   │   └── Components/      # Shared rows, tiles, charts and popover shape
 │   └── Theme/               # Design tokens and surface styles
 ├── Resources/               # App icon
-├── packaging/               # Info.plist, entitlements and privacy manifest
+├── packaging/               # Info.plist, update settings and privacy manifest
 ├── script/                  # Build, run and distribution scripts
 ├── Tests/iActivityTests/    # Swift Testing unit tests
 ├── docs/                    # Privacy policy

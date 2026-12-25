@@ -13,9 +13,13 @@ final class PanelAnchor {
     /// open. Content taller than this scrolls instead of running off the display.
     var maxCardHeight: CGFloat = 0
 
-    /// Reported by `MainDashboardView` once its content lays out, so the panel can grow or
-    /// shrink to fit whatever the current tab actually has to show. Same bridge role as
-    /// `beakOffsetX` — this object is the one thing both SwiftUI and `PanelManager` hold.
+    /// Height of the tallest tab's card, which every tab uses so that switching never resizes
+    /// the panel. Measured on the first open and kept here because the views are rebuilt each time.
+    var cardHeight: CGFloat = 0
+
+    /// Reported by `MainDashboardView` once its content lays out, so the panel can fit it.
+    /// Same bridge role as `beakOffsetX` — this object is the one thing both SwiftUI and
+    /// `PanelManager` hold.
     var onContentHeightChange: ((CGFloat) -> Void)?
 }
 
@@ -253,7 +257,8 @@ class PanelManager {
         return container
     }
 
-    /// Grows or shrinks the panel to the current tab's actual content height, keeping the top
+    /// Fits the panel to the dashboard's height. All tabs share one, so this runs on the first
+    /// open and when the release notes banner comes or goes, not on a tab switch. Keeps the top
     /// edge (and the beak) fixed under the menu bar icon — only the bottom moves.
     /// `MainDashboardView` already clamps what it reports to `anchor.maxCardHeight`, so this
     /// never has to fit anything taller than the screen.

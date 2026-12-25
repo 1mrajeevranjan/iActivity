@@ -4,6 +4,8 @@ struct CPUView: View {
     @Environment(SystemMonitor.self) private var monitor
     @AppStorage("temperatureUnit") private var temperatureUnit: TemperatureUnit = .celsius
     @AppStorage("showCPUCoreDetails") private var showingCores = false
+    /// Off while measuring: an opened core list scrolls rather than stretching every tab.
+    var allowsCoreDetails = true
 
     private var tint: Color { AppTheme.Colors.accentColor(for: .cpu) }
 
@@ -55,7 +57,7 @@ struct CPUView: View {
 
                 DisclosureRow(title: "Cores", isExpanded: $showingCores)
 
-                if showingCores {
+                if showingCores && allowsCoreDetails {
                     VStack(spacing: 5) {
                         ForEach(Array(monitor.cpu.coreUsages.enumerated()), id: \.offset) { index, usage in
                             let kind = monitor.cpu.coreKind(at: index)

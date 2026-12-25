@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Builds with the Xcode project's settings and runs the app from ./build/iActivity.app.
-# Ad-hoc signed without the App Store entitlements, so it runs unsandboxed with the same
-# preferences and login item as always. Xcode's Run (⌘R) gives the sandboxed App Store build.
+# Ad-hoc signed, so it runs without a developer certificate.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -13,7 +12,7 @@ esac
 
 CONFIG=Release
 if [[ "$MODE" == --debug ]]; then CONFIG=Debug; fi
-xcodebuild -project iActivity.xcodeproj -scheme iActivityDirect -configuration "$CONFIG" \
+xcodebuild -project iActivity.xcodeproj -scheme iActivity -configuration "$CONFIG" \
     -derivedDataPath .build/xcode -destination "generic/platform=macOS" -quiet \
     CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= CODE_SIGN_ENTITLEMENTS= \
     ENABLE_HARDENED_RUNTIME=NO \

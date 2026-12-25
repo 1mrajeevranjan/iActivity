@@ -8,7 +8,7 @@ extension Notification.Name {
     static let selectMetricCategory = Notification.Name("iActivity.selectMetricCategory")
 }
 
-/// Natural height of the selected tab's card — the part that varies per tab.
+/// Natural height of the tallest tab's card.
 ///
 /// Takes the max rather than the last value: SwiftUI runs `reduce` over every sibling subtree, and
 /// all the ones that never set this key contribute `defaultValue`. A plain `value = nextValue()`
@@ -46,7 +46,6 @@ struct MainDashboardView: View {
     private var releaseNotes: AppReleaseNotes? { releaseNotesOverride ?? AppUpdates.shared.releaseNotes }
     /// Direction of the last tab change, so content slides the way the pill travels.
     @State private var isForward = true
-    @State private var cardHeight: CGFloat = 0
     @State private var chromeHeight: CGFloat = 0
 
     private let gutter: CGFloat = 12
@@ -55,11 +54,11 @@ struct MainDashboardView: View {
         self.releaseNotesOverride = releaseNotes
     }
 
-    /// What the popover should actually be: its furniture plus whatever this tab has to show,
-    /// never taller than the screen allows. The `ScrollView` inside only ever engages when the
-    /// `min` bites — on every ordinary tab the panel is exactly as tall as its content.
+    /// What the popover should actually be: its furniture plus the tallest tab, never taller
+    /// than the screen allows. The same for every tab: sized per tab, the window resized on most
+    /// switches, out of step with the sliding content, and the popover flickered.
     private var fittedHeight: CGFloat {
-        let natural = chromeHeight + cardHeight + AppTheme.Panel.beakRise
+        let natural = chromeHeight + anchor.cardHeight + AppTheme.Panel.beakRise
         guard anchor.maxCardHeight > 0 else { return natural }
         return min(natural, anchor.maxCardHeight)
     }
@@ -100,25 +99,23 @@ struct MainDashboardView: View {
                 }
                 .measureHeight(ChromeHeightKey.self)
 
-                // A `ScrollView` proposes its OWN current size to its content rather than letting
-                // the content report an ideal size upward — and since that size here comes from
-                // the very `.frame(height:)` below that this measurement feeds, the two chase each
-                // other down to zero the moment anything squeezes the loop even slightly. `.fixedSize`
-                // breaks the loop: it forces the card to lay out (and report, via the GeometryReader
-                // in `measureHeight`) its true ideal height regardless of what the ScrollView
-                // proposes, so the measurement is no longer a function of its own output.
-                ScrollView {
-                    content(for: selectedCategory)
-                        .padding(AppTheme.Metrics.cardPadding)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .measureHeight(CardHeightKey.self)
+                // During a switch both pages exist; stacked in the VStack they would share its height.
+                ZStack {
+                    ScrollView {
+                        content(for: selectedCategory)
+                            .padding(AppTheme.Metrics.cardPadding)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .scrollIndicators(.never)
+                    .cardSurface(padding: 0)
+                    .clipShape(RoundedRectangle(cornerRadius: AppTheme.Metrics.cardRadius, style: .continuous))
+                    .padding(.horizontal, gutter)
+                    .id(selectedCategory)
+                    .transition(contentTransition)
                 }
-                .scrollIndicators(.never)
-                .cardSurface(padding: 0)
-                .clipShape(RoundedRectangle(cornerRadius: AppTheme.Metrics.cardRadius, style: .continuous))
-                .padding(.horizontal, gutter)
-                .id(selectedCategory)
-                .transition(contentTransition)
+                .background(alignment: .top) {
+                    if anchor.cardHeight == 0 { tabMeasurer }
+                }
 
                 footer
                     // Keep this gap outside scrolling content, including at the screen limit.
@@ -132,10 +129,10 @@ struct MainDashboardView: View {
             .padding(.top, AppTheme.Panel.beakRise)
             .clipShape(popoverShape)
         }
-        // Gated on `cardHeight`, not `fittedHeight` — chrome alone plus the beak is already
+        // Gated on `anchor.cardHeight`, not `fittedHeight` — chrome alone plus the beak is already
         // nonzero, which would lock the frame to a sliver for the one frame before the card
         // (the value that starts at zero) has actually measured.
-        .frame(width: AppTheme.Panel.cardWidth, height: cardHeight > 0 ? fittedHeight : nil)
+        .frame(width: AppTheme.Panel.cardWidth, height: anchor.cardHeight > 0 ? fittedHeight : nil)
         // Transparent gutter so the shadow fades out before the window edge clips it — a shadow
         // cut off at the window bounds reads as a hard rectangular outline around the popover.
         // The top is kept tight so the beak stays close to the menu bar.
@@ -149,7 +146,10 @@ struct MainDashboardView: View {
             guard let raw = note.object as? String, let category = MetricCategory(rawValue: raw) else { return }
             select(category)
         }
-        .onPreferenceChange(CardHeightKey.self) { cardHeight = $0 }
+        .onPreferenceChange(CardHeightKey.self) { height in
+            // Back to zero once the measurer is gone; keep what it found.
+            if height > 0 { anchor.cardHeight = height }
+        }
         .onPreferenceChange(ChromeHeightKey.self) { chromeHeight = $0 }
         .onChange(of: fittedHeight) { _, height in
             // Zero means nothing has laid out yet; the panel keeps its opening size until the
@@ -210,6 +210,22 @@ struct MainDashboardView: View {
                 NSApplication.shared.terminate(nil)
             }
         }
+    }
+
+    /// Every tab laid out once, unseen, to find the tallest.
+    private var tabMeasurer: some View {
+        ZStack(alignment: .top) {
+            ForEach(MetricCategory.allCases) { category in
+                Group {
+                    if category == .cpu { CPUView(allowsCoreDetails: false) } else { content(for: category) }
+                }
+                .padding(AppTheme.Metrics.cardPadding)
+                .fixedSize(horizontal: false, vertical: true)
+                .measureHeight(CardHeightKey.self)
+            }
+        }
+        .padding(.horizontal, gutter)
+        .hidden()
     }
 
     @ViewBuilder
