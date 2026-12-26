@@ -4,8 +4,6 @@ struct CPUView: View {
     @Environment(SystemMonitor.self) private var monitor
     @AppStorage("temperatureUnit") private var temperatureUnit: TemperatureUnit = .celsius
     @AppStorage("showCPUCoreDetails") private var showingCores = false
-    /// Off while measuring: an opened core list scrolls rather than stretching every tab.
-    var allowsCoreDetails = true
 
     private var tint: Color { AppTheme.Colors.accentColor(for: .cpu) }
 
@@ -57,21 +55,14 @@ struct CPUView: View {
 
                 DisclosureRow(title: "Cores", isExpanded: $showingCores)
 
-                if showingCores && allowsCoreDetails {
-                    VStack(spacing: 5) {
-                        ForEach(Array(monitor.cpu.coreUsages.enumerated()), id: \.offset) { index, usage in
-                            let kind = monitor.cpu.coreKind(at: index)
-                            CoreBar(kind: kind, usage: usage, tint: Self.coreTint(kind, fallback: tint))
-                        }
-                    }
-
-                    if monitor.cpu.efficiencyCoreCount > 0 {
-                        HStack(spacing: 12) {
-                            CoreLegend(text: monitor.cpu.performanceClusterName, color: Self.performanceTint)
-                            CoreLegend(text: monitor.cpu.efficiencyClusterName, color: Self.efficiencyTint)
-                            Spacer()
-                        }
-                        .padding(.top, 2)
+                if showingCores {
+                    // Two columns: one per cluster, or halves where there are none. A single list
+                    // outgrows the screen on chips with many cores.
+                    let cores = Array(monitor.cpu.coreUsages.enumerated())
+                    let split = monitor.cpu.hasCoreSplit ? monitor.cpu.efficiencyCoreCount : (cores.count + 1) / 2
+                    HStack(alignment: .top, spacing: AppTheme.Spacing.large) {
+                        coreColumn(cores.prefix(split))
+                        coreColumn(cores.dropFirst(split))
                     }
                 }
             }
@@ -88,6 +79,15 @@ struct CPUView: View {
             CardDivider()
 
             FactRow(label: "Model", value: monitor.cpu.modelName, icon: "cpu", tint: tint)
+        }
+    }
+
+    private func coreColumn(_ cores: ArraySlice<EnumeratedSequence<[Double]>.Element>) -> some View {
+        VStack(spacing: 5) {
+            ForEach(cores, id: \.offset) { index, usage in
+                let kind = monitor.cpu.coreKind(at: index)
+                CoreBar(kind: kind, usage: usage, tint: Self.coreTint(kind, fallback: tint))
+            }
         }
     }
 }
@@ -127,7 +127,7 @@ struct CoreClusterRow: View {
     }
 
     /// Dot + name + value, so the two colours are decoded rather than guessed — colour alone is
-    /// never the only carrier of meaning, the same rule `CoreLegend` follows.
+    /// never the only carrier of meaning, the core rows are labelled too.
     private func reading(_ label: String, value: Double, tint: Color) -> some View {
         HStack(spacing: 5) {
             Circle()
@@ -159,7 +159,7 @@ struct CoreBar: View {
                 .font(.caption)
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
-                .frame(width: 58, alignment: .leading)
+                .frame(width: 48, alignment: .leading)
 
             ProgressBar(fraction: usage, tint: tint)
 
@@ -172,25 +172,6 @@ struct CoreBar: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(kind.spokenLabel))
         .accessibilityValue(Text("\(Int(usage * 100)) percent"))
-    }
-}
-
-/// Dot + name, so the two core colours are decoded rather than guessed — colour alone is never
-/// the only carrier of meaning.
-struct CoreLegend: View {
-    let text: String
-    let color: Color
-
-    var body: some View {
-        HStack(spacing: 4) {
-            Circle()
-                .fill(color)
-                .frame(width: 6, height: 6)
-            Text(text)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-        }
-        .accessibilityElement(children: .combine)
     }
 }
 

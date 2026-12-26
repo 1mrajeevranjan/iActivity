@@ -13,14 +13,20 @@ final class PanelAnchor {
     /// open. Content taller than this scrolls instead of running off the display.
     var maxCardHeight: CGFloat = 0
 
-    /// Height of the tallest tab's card, which every tab uses so that switching never resizes
-    /// the panel. Measured on the first open and kept here because the views are rebuilt each time.
-    var cardHeight: CGFloat = 0
+    /// Natural height of each tab's card. Kept here because the views are rebuilt on every open.
+    var cardHeights: [MetricCategory: CGFloat] = [:]
 
-    /// Reported by `MainDashboardView` once its content lays out, so the panel can fit it.
-    /// Same bridge role as `beakOffsetX` — this object is the one thing both SwiftUI and
-    /// `PanelManager` hold.
-    var onContentHeightChange: ((CGFloat) -> Void)?
+    /// Height the popover is showing, or heading for, inside its taller transparent window.
+    @ObservationIgnored var fittedHeight: CGFloat = 0
+}
+
+/// Holds the dashboard while it fades, and ignores clicks once it is closing.
+///
+/// Not `NSWindow.ignoresMouseEvents`: setting that, even to false, turns off the click-through
+/// macOS gives a window's transparent parts, and the panel is mostly transparent below a short card.
+private final class FadingContainer: NSView {
+    var isInteractive = true
+    override func hitTest(_ point: NSPoint) -> NSView? { isInteractive ? super.hitTest(point) : nil }
 }
 
 @MainActor
@@ -39,8 +45,6 @@ class PanelManager {
     /// What the user asked for. `panel.isVisible` stays true while the panel fades out, so it
     /// cannot tell an open panel from a closing one.
     private(set) var isOpen = false
-    /// Off until the panel has faded in: it takes its size before it can be seen.
-    private var animatesResize = false
     /// Tells a finished fade whether a newer open or close has replaced it.
     private var transitionID = 0
 
@@ -60,14 +64,12 @@ class PanelManager {
     func close() {
         guard isOpen, let panel else { return }
         isOpen = false
-        animatesResize = false
         removeDismissMonitors()
         // Closed: only the menu bar's own category still needs live data. The other five
         // monitors and the full-system process scan have nothing left to feed, and a
         // sample landing during the fade would make it stutter.
         monitor.pauseBackground()
-        // Clicks reach whatever is behind the panel as soon as it starts to go.
-        panel.ignoresMouseEvents = true
+        (panel.contentView as? FadingContainer)?.isInteractive = false
         fade(panel, to: 0, duration: Self.fadeOutDuration, timing: .easeOut) { [weak self] in
             self?.finishClosing(panel)
         }
@@ -93,7 +95,7 @@ class PanelManager {
         monitor.resumeAll()
         // Re-anchor on every open: the icon moves as neighbouring menu extras come and go.
         positionUnderStatusItem(panel)
-        panel.ignoresMouseEvents = false
+        (panel.contentView as? FadingContainer)?.isInteractive = true
         panel.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         installDismissMonitors()
@@ -106,9 +108,7 @@ class PanelManager {
         let id = transitionID
         DispatchQueue.main.async { [weak self] in
             guard let self, self.isOpen, self.transitionID == id else { return }
-            self.fade(panel, to: 1, duration: Self.fadeInDuration, timing: .easeOut) { [weak self] in
-                self?.animatesResize = true
-            }
+            self.fade(panel, to: 1, duration: Self.fadeInDuration, timing: .easeOut) {}
         }
     }
 
@@ -234,11 +234,6 @@ class PanelManager {
 
         self.panel = newPanel
 
-        anchor.onContentHeightChange = { [weak self, weak newPanel] height in
-            guard let self, let panel = newPanel else { return }
-            self.resizeToFitContent(panel, contentHeight: height)
-        }
-
         return newPanel
     }
 
@@ -249,7 +244,7 @@ class PanelManager {
         hosting.sizingOptions = []
 
         // A plain view to fade; SwiftUI manages the hosting view's own layer. Starts invisible.
-        let container = NSView(frame: hosting.frame)
+        let container = FadingContainer(frame: hosting.frame)
         container.wantsLayer = true
         container.alphaValue = 0
         hosting.autoresizingMask = [.width, .height]
@@ -257,34 +252,18 @@ class PanelManager {
         return container
     }
 
-    /// Fits the panel to the dashboard's height. All tabs share one, so this runs on the first
-    /// open and when the release notes banner comes or goes, not on a tab switch. Keeps the top
-    /// edge (and the beak) fixed under the menu bar icon — only the bottom moves.
-    /// `MainDashboardView` already clamps what it reports to `anchor.maxCardHeight`, so this
-    /// never has to fit anything taller than the screen.
-    private func resizeToFitContent(_ panel: NSPanel, contentHeight: CGFloat) {
-        let newHeight = contentHeight + AppTheme.Panel.topGutter + AppTheme.Panel.shadowMargin
-        var frame = panel.frame
-        // No early return on an equal height: a resize still running may be headed elsewhere.
-
-        frame.origin.y += frame.height - newHeight
-        frame.size.height = newHeight
-        guard animatesResize, !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else {
-            panel.setFrame(frame, display: true)
-            return
-        }
-        // Not `setFrame(_:display:animate:)`, which blocks the main thread until it finishes and
-        // freezes every other animation in the panel.
-        NSAnimationContext.runAnimationGroup { context in
-            context.duration = 0.2
-            context.timingFunction = CAMediaTimingFunction(name: .easeOut)
-            panel.animator().setFrame(frame, display: true)
-        }
-    }
-
     /// Centres the card under the menu bar icon, clamped to the screen, and reports how far
     /// the beak must slide to stay aimed at the icon.
+    ///
+    /// The window takes the full height the screen allows and never resizes while open. The card
+    /// grows and shrinks inside it, drawn in the same frames as its content; resizing the window
+    /// to follow the card ran on its own clock and made the popover flicker.
     private func positionUnderStatusItem(_ panel: NSPanel) {
+        if let screen = statusItem?.button?.window?.screen ?? NSScreen.main {
+            anchor.maxCardHeight = screen.visibleFrame.height - AppTheme.Panel.topGutter - AppTheme.Panel.screenEdgeMargin
+            panel.setContentSize(NSSize(width: AppTheme.Panel.windowWidth,
+                                        height: anchor.maxCardHeight + AppTheme.Panel.topGutter + AppTheme.Panel.shadowMargin))
+        }
         guard let iconFrame = statusItem?.button?.window?.frame,
               let screen = statusItem?.button?.window?.screen ?? NSScreen.main else {
             panel.center()
@@ -300,9 +279,6 @@ class PanelManager {
             edgeMargin: AppTheme.Panel.screenEdgeMargin
         )
         panel.setFrameOrigin(origin)
-
-        anchor.maxCardHeight = screen.visibleFrame.height
-            - AppTheme.Panel.topGutter - AppTheme.Panel.shadowMargin - AppTheme.Panel.screenEdgeMargin * 2
 
         anchor.beakOffsetX = PanelPlacement.beakOffset(
             iconFrame: iconFrame,
