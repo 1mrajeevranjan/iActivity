@@ -1,2 +1,3 @@
-- Steady dashboard: it now stays the same size and position when you switch tabs, with no more jumps or flicker.
-- CPU cores: the expanded core list now scrolls inside the dashboard instead of making it taller.
+- Fitted dashboard: each tab is now exactly as tall as its content, with no blank space at the bottom.
+- Smooth tab switching: the dashboard glides to its new height without jumping or flickering.
+- CPU cores: the expanded list now shows in two columns, so it fits without scrolling.
