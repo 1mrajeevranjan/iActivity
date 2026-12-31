@@ -24,9 +24,6 @@ struct PerformanceTests {
         window.isReleasedWhenClosed = false
         let anchor = PanelAnchor()
         anchor.maxCardHeight = 900
-        anchor.onContentHeightChange = { height in
-            window.setContentSize(CGSize(width: AppTheme.Panel.windowWidth, height: height + 22))
-        }
         defer {
             window.contentView = nil
             window.close()

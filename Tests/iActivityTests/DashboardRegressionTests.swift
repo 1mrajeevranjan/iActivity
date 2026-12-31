@@ -73,12 +73,14 @@ struct DashboardRegressionTests {
                                           styleMask: [.borderless], backing: .buffered, defer: false)
                     window.isReleasedWhenClosed = false
                     window.contentView = hosting
-                    anchor.onContentHeightChange = { height in
-                        window.setContentSize(CGSize(width: AppTheme.Panel.windowWidth, height: height + 22))
-                    }
                     defer { window.contentView = nil; window.close() }
                     hosting.layoutSubtreeIfNeeded()
                     pump(0.1)
+                    #expect(anchor.fittedHeight > 0 && anchor.fittedHeight <= ceiling)
+                    // Everything fits a laptop screen without scrolling, the core list included.
+                    if ceiling == 900 { #expect(anchor.fittedHeight < 800) }
+                    window.setContentSize(CGSize(width: AppTheme.Panel.windowWidth, height: anchor.fittedHeight + 22))
+                    hosting.layoutSubtreeIfNeeded()
                     let bitmap = try #require(hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds))
                     hosting.cacheDisplay(in: hosting.bounds, to: bitmap)
                     let scale = CGFloat(bitmap.pixelsWide) / hosting.bounds.width
@@ -94,7 +96,6 @@ struct DashboardRegressionTests {
                         #expect(abs(gap.greenComponent - side.greenComponent) < 0.04)
                         #expect(abs(gap.blueComponent - side.blueComponent) < 0.04)
                     }
-                    #expect(hosting.bounds.height <= ceiling + 22.5)
                     if category == .cpu {
                         let name = expanded ? "expanded" : "compact"
                         try bitmap.representation(using: .png, properties: [:])?.write(to:

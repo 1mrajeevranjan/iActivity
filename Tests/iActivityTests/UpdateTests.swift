@@ -86,24 +86,21 @@ struct UpdateTests {
                                   styleMask: [.borderless], backing: .buffered, defer: false)
             window.isReleasedWhenClosed = false
             window.contentView = hosting
-            anchor.onContentHeightChange = { height in
-                window.setContentSize(CGSize(width: AppTheme.Panel.windowWidth, height: height + 22))
-            }
             defer { window.contentView = nil; window.close() }
             hosting.layoutSubtreeIfNeeded()
             RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.15))
-            #expect(hosting.bounds.height <= ceiling + 22.5)
+            #expect(anchor.fittedHeight > 0 && anchor.fittedHeight <= ceiling)
             if ceiling == 900, let path = ProcessInfo.processInfo.environment["IACTIVITY_UPDATE_SNAPSHOT"] {
                 let bitmap = try #require(hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds))
                 hosting.cacheDisplay(in: hosting.bounds, to: bitmap)
                 try bitmap.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
             }
             if ceiling == 900 {
-                let withNotes = hosting.bounds.height
+                let withNotes = anchor.fittedHeight
                 defaults.set(next.id, forKey: "dismissedReleaseNotesBuild")
                 RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.15))
                 hosting.layoutSubtreeIfNeeded()
-                #expect(hosting.bounds.height < withNotes)
+                #expect(anchor.fittedHeight < withNotes)
             }
         }
         defaults.set(next.id, forKey: "dismissedReleaseNotesBuild")
